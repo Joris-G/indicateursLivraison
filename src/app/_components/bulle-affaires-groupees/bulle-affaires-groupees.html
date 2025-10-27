@@ -1,0 +1,12 @@
+ <div 
+      class="bulle-groupe" 
+      [appPriceDiametre]="affaireGroupee().chiffreAffaireTotal"
+      [appLateHighlight]="{dateClient:affaireGroupee().dateClient, affaires:affaireGroupee().affaires}"
+      [appProjectColor]="affaireGroupee().projet"
+      [title]="infoBulle()">
+      <div class="projet-nom">{{ affaireGroupee().projet.nomProjet }}</div>
+      <div class="ca-total">{{ affaireGroupee().chiffreAffaireTotal  / 1000 | number:'1.0-0' }}</div>
+      <!-- @if(affaireGroupee().affaires.length > 1) {
+        <div class="nb-affaires">{{ affaireGroupee().affaires.length }} affaires</div>
+      } -->
+    </div>

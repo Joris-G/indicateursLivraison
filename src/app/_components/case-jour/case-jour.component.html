@@ -1,0 +1,16 @@
+<div class="test-directive" [appIsWorkday]="">
+  <p>TEST DIRECTIVE</p>
+</div>
+<div class="day-cell" [appIsWorkday]="day()">
+    <div class="date">{{ day().date | date:'d' }}</div>
+    @if(day().deliveries.length){
+        <div class="dots">
+            @for(d of day().deliveries; track d){
+                <ng-container>
+                    <app-bulle-affaire [affaireClient]="d" ></app-bulle-affaire>
+                </ng-container>
+            }
+        </div>
+    }
+
+</div>

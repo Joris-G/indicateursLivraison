@@ -1,0 +1,39 @@
+:host { display: inline-block; }
+.dot {
+display: inline-block;
+border-radius: 50%;
+box-shadow: 0 0 0.15rem rgba(0,0,0,0.08);
+
+margin: 0.25rem 0.25rem 0 0;
+vertical-align: middle;
+transition: transform 120ms ease, box-shadow 120ms ease;
+border: solid 0.2rem var(--dot-not-delivered, hsl(0, 0%, 52%));
+}
+.dot:hover {
+transform: translateY(-0.1rem) scale(1.08);
+box-shadow: 0 0.3rem 0.6rem rgba(0,0,0,0.12);
+}
+.dot.late {
+    border: solid 0.2rem;
+border-color: var(--dot-late, hsl(12, 80%, 50%));
+}
+.dot.delivered{
+            background-image: 
+                repeating-conic-gradient(
+                    #000 0deg 90deg,
+                    #fff 90deg 180deg
+                ),
+                repeating-conic-gradient(
+                    #fff 0deg 90deg,
+                    #000 90deg 180deg
+                );
+            background-size: 50% 50%;
+            background-position: 0 0, 25% 25%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+
+}
+.dot.delivredOnTime{
+    border-color:  var(--dot-ontime, hsl(150, 60%, 45%));
+}

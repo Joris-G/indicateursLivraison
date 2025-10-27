@@ -1,0 +1,29 @@
+<div class="year-activity">
+  <!-- En-tête mois -->
+  <div class="row header-months">
+    <div class="cell day-label"></div>
+    @for(week of weeks; track week){
+        <div class="cell month-label">
+            @if(week.firstOfMonth){<span>{{ week.monthName }}</span>}
+        </div>
+    }
+  </div>
+  @for(weekday of weekdays; track weekday; let rowIndex = $index){
+    <div class="row">
+        <!-- Label jour -->
+        <div class="cell day-label">{{ weekday }}</div>
+
+        <!-- Colonnes : semaines -->
+        @for(week of weeks; track week){
+            <div class="cell day-cell" [class.outside]="week.days[rowIndex].outside">
+                @for(aff of week.days[rowIndex].deliveries; track aff){
+                    <app-bulle-affaire  [affaireClient]="aff"/>
+                }
+            </div>
+        }
+        
+    </div>
+  }
+  <!-- Lignes : jours de la semaine -->
+  
+</div>

@@ -1,0 +1,77 @@
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  .month {
+    border: 0.1rem solid var(--border-color, #ddd);
+    border-radius: 1rem;
+    padding: 1rem;
+    background: var(--month-bg, #fff);
+    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.05);
+
+    .month-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 0.5rem;
+
+      .weekday {
+        padding: 0.5rem 0;
+        color: var(--text-muted, #666);
+      }
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      min-height: 6rem;
+
+      .day {
+        border: 0.05rem solid var(--day-border, #eee);
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+
+        &.outside {
+          background: var(--outside-bg, #f9f9f9);
+          color: var(--text-muted, #aaa);
+        }
+
+        .date-label {
+          font-size: 1.2rem;
+          font-weight: 500;
+          margin-bottom: 0.2rem;
+        }
+
+        .deliveries {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.3rem;
+        }
+        &:hover{
+          cursor: pointer;
+          background: #979aac ;
+        }
+      }
+    }
+  }
+
+  .loading {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--text-muted, #666);
+    padding: 1rem 0;
+  }
+}

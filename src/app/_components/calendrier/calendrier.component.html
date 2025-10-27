@@ -1,0 +1,46 @@
+<!-- TODO : ajouter numéro de semaine en début de ligne -->
+<!-- TODO clic sur numéro de semaine pour zommer sur la semaine -->
+<!-- TODO ajouter un bouton retour ou echap pour revenir sur la vue précédente -->
+<!-- TODO Clic sur jour affichage en mode jour -->
+
+
+<!-- Passer en mode affichage livraison versus délai affaireClient -->
+
+    <div class="calendar">
+        @for(month of months(); track month){  
+            <div class="month">
+                <h2 class="month-title">{{ month.monthLabel | titlecase }}</h2>
+    
+                <div class="weekdays">
+                    @for(day of (['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']); track day){
+    
+                        <div class="weekday">
+                            {{ day }}
+                        </div>
+                    }
+                </div>
+                @for( week of month.weeks; track week){
+                    <div class="week">
+                        @for( day of week; track day){
+                            <div class="day" [class.outside]="!calendrierService.isSameMonth(day.date, month.monthLabel)">
+                                <div class="date-label">{{ day.date | date:'d' }}</div>
+                                <div class="deliveries">
+                                    @for(group of calendrierService.groupAffairesByProjet(day.deliveries); track group.projet.id || group.projet.nomProjet) {
+                                        <app-bulle-affaires-groupees [affaireGroupee]="group"></app-bulle-affaires-groupees>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        @if(loading){
+            <div class="loading">Chargement...</div>
+        }
+    </div>
+<!-- <table>
+    @for(data of testData; track data){
+        <tr><td>{{data.numeroAffaire}} </td></tr>
+    }
+    </table> -->

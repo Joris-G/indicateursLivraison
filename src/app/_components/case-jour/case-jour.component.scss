@@ -1,0 +1,23 @@
+.day-cell {
+    min-height: 3.2rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+}
+.date {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+.dots {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+}
+²
+.notWorkday{
+    background-color: gray;
+}

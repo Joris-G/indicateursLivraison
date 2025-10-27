@@ -4,10 +4,12 @@
   "newProjectRoot": "projects",
   "projects": {
     "indicateursLivraison": {
+      "i18n":{"sourceLocale": "fr-FR"},
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+        "standalone": true
         }
       },
       "root": "",
@@ -55,7 +57,11 @@
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "assets": [
+  "src/favicon.ico",
+  "src/assets"
+]
         },
         "serve": {
           "builder": "@angular/build:dev-server",

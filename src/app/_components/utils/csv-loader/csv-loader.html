@@ -1,0 +1,43 @@
+   <div class="csv-loader">
+    @if(!isLoaded){
+              <div class="upload-zone">
+        <input 
+          type="file" 
+          accept=".csv" 
+          (change)="onFileSelected($event)"
+          #fileInput
+          id="csvInput"
+        />
+        <label for="csvInput" class="upload-label">
+          <span class="icon">📁</span>
+          <span>Charger le fichier CSV</span>
+          <span class="hint">Carnet Affaire / Carnet Livraison</span>
+        </label>
+      </div>
+    }
+
+@if(loading){
+     <div class="loading">
+        <div class="spinner"></div>
+        <p>Chargement du fichier CSV...</p>
+      </div>
+}
+ 
+@if(error){
+     <div class="error">
+        <span class="icon">⚠️</span>
+        <p>{{ error }}</p>
+        <button (click)="reset()">Réessayer</button>
+      </div>
+}
+
+     <!-- @if(isLoaded && !loading){
+      <div class="success">
+        <span class="icon">✅</span>
+        <p>{{ affairesCount }} affaires chargées avec succès</p>
+        <button (click)="reset()" class="btn-secondary">Charger un autre fichier</button>
+      </div>
+     } -->
+
+
+    </div>
