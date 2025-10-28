@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CsvLoaderComponent } from './csv-loader';
 
-import { CsvLoader } from './csv-loader';
 
 describe('CsvLoader', () => {
-  let component: CsvLoader;
-  let fixture: ComponentFixture<CsvLoader>;
+  let component: CsvLoaderComponent;
+  let fixture: ComponentFixture<CsvLoaderComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CsvLoader]
+      imports: [CsvLoaderComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CsvLoader);
+    fixture = TestBed.createComponent(CsvLoaderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

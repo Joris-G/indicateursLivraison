@@ -12,13 +12,14 @@ import { CalendarNavigation } from '../calendar-navigation/calendar-navigation';
   imports: [CalendarComponent,CsvLoaderComponent,AnalyticsComponent,FiltreProjetComponent,AsyncPipe, CalendarNavigation
   ],
   templateUrl: './carnet-affaire.html',
-  styleUrl: './carnet-affaire.scss'
+  styleUrl: './carnet-affaire.scss',
 })
 export class CarnetAffaire {
-    protected readonly affaireService: AffaireService = inject(AffaireService);
-    currentDate = signal(new Date());
+  protected readonly affaireService: AffaireService = inject(AffaireService);
+  protected readonly affaires = this.affaireService.affaires;
+  protected currentDate = signal(new Date());
     
-    updateCurrentDate(updatedDate:Date){
-      this.currentDate.update(date=> updatedDate);
-    }
+  // updateCurrentDate(updatedDate:Date){
+  //   this.currentDate.update(date=> updatedDate);
+  // }
 }

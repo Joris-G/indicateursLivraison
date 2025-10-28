@@ -7,36 +7,31 @@
 <!-- Passer en mode affichage livraison versus délai affaireClient -->
 
     <div class="calendar">
-        @for(month of months(); track month){  
-            <div class="month">
-                <h2 class="month-title">{{ month.monthLabel | titlecase }}</h2>
-    
-                <div class="weekdays">
-                    @for(day of (['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']); track day){
-    
-                        <div class="weekday">
-                            {{ day }}
-                        </div>
+        <div class="weekdays">
+            @for(day of (['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']); track day){
+            <div class="weekday">
+                {{ day }}
+            </div>
+            }
+            </div>
+        @for(week of weeks(); track week){
+        <div class="week">
+            <h2 class="week-title">{{ week.weekLabel| titlecase }}</h2>
+            @for( day of week.days; track day){
+            <div class="day" [class.outside]="!calendrierService.isSameMonth(day.date, week.weekLabel)">
+                <div class="date-label">{{ day.date | date:'d' }}</div>
+                <div class="deliveries">
+                    @for(group of calendrierService.groupAffairesByProjet(day.deliveries); track group.projet.id ||
+                    group.projet.nomProjet) {
+                    <app-bulle-affaires-groupees [affaireGroupee]="group"></app-bulle-affaires-groupees>
                     }
                 </div>
-                @for( week of month.weeks; track week){
-                    <div class="week">
-                        @for( day of week; track day){
-                            <div class="day" [class.outside]="!calendrierService.isSameMonth(day.date, month.monthLabel)">
-                                <div class="date-label">{{ day.date | date:'d' }}</div>
-                                <div class="deliveries">
-                                    @for(group of calendrierService.groupAffairesByProjet(day.deliveries); track group.projet.id || group.projet.nomProjet) {
-                                        <app-bulle-affaires-groupees [affaireGroupee]="group"></app-bulle-affaires-groupees>
-                                    }
-                                </div>
-                            </div>
-                        }
-                    </div>
-                }
+            </div>
+            }
             </div>
         }
         @if(loading){
-            <div class="loading">Chargement...</div>
+            <div class="loading" id="loader">Chargement...</div>
         }
     </div>
 <!-- <table>

@@ -4,7 +4,7 @@ import { AffaireClient } from '../../_models/affaireClient.model';
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import { Subject } from 'rxjs';
 import { BulleAffairesGroupees } from '../bulle-affaires-groupees/bulle-affaires-groupees';
-import { CalendrierService, MonthData } from '../../_services/calendrier.service';
+import { CalendrierService, WeeksData } from '../../_services/calendrier.service';
 
 export const WEEKDAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
@@ -29,8 +29,8 @@ export class CalendarComponent {
   affaires = input.required<AffaireClient[]>();
   monthsPerLoad = input<number>(1);
   
-  months  = computed<MonthData[]>(()=>{
-    return this.calendrierService.generateMultipleMonths(this.calendarDate(),this.monthsPerLoad(),this.affaires())
+  protected weeks = computed<WeeksData>(() => {
+    return this.calendrierService.generateWeeksData(this.affaires())
   });
   loading = false;
   hasData = false;

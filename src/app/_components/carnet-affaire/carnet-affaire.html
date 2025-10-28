@@ -1,9 +1,9 @@
-@if(affaireService.hasData()){
+@if(affaires().length>0){
     @if(affaireService.listeProjets$ | async ; as projectList){
         <app-filtre-projet [multiSelect]=true mode=dropdown [options]="projectList" label="Filtres projets" (selectionChange)="affaireService.filterAffaire($event)"></app-filtre-projet>
     }
     <app-calendar-navigation [(dateChange)]="currentDate"/>
-    <app-calendar [calendarDate]="currentDate()" [affaires]="affaireService.affaires()"/>
+    <app-calendar [calendarDate]="currentDate()" [affaires]="affaires()" />
     <app-analytics/>
 }
 @else{

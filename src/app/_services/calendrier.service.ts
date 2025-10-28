@@ -3,10 +3,11 @@ import { CaseJour } from '../_components/case-jour/case-jour.component';
 import { AffaireClient } from '../_models/affaireClient.model';
 import { AffaireGroupee } from '../_components/calendrier/calendrier.component';
 
+export type WeeksData = WeekData[];
 
-export interface MonthData {
-  monthLabel: string;
-  weeks: CaseJour[][];
+export interface WeekData {
+  weekLabel: string;
+  days: CaseJour[];
 }
 
 @Injectable({
@@ -17,36 +18,32 @@ export class CalendrierService {
   /**
    * Génère les données pour un mois donné
    */
-  generateMonthData(date: Date, affaires: AffaireClient[]): MonthData {
-    const start = this.startOfMonth(date);
-    const end = this.endOfMonth(date);
-    
-    const affairesForRange = this.filterAffairesForRange(affaires, start, end);
-    const weeks = this.buildWeeksForMonth(start, end, affairesForRange);
-    
-    return {
-      monthLabel: date.toLocaleDateString('fr', { month: 'long', year: 'numeric' }),
-      weeks
-    };
+  generateWeeksData(affaires: AffaireClient[]): WeeksData {
+    const weeks = this.buildWeeks(affaires);
+    return weeks;
+  // return {
+  //   monthLabel: date.toLocaleDateString('fr', { month: 'long', year: 'numeric' }),
+  //   weeks
+  // };
   }
 
   /**
    * Génère plusieurs mois de données
    */
-  generateMultipleMonths(
-    startDate: Date, 
-    monthCount: number, 
-    affaires: AffaireClient[]
-  ): MonthData[] {
-    const months: MonthData[] = [];
+  // generateMultipleMonths(
+  //   startDate: Date, 
+  //   monthCount: number, 
+  //   affaires: AffaireClient[]
+  // ): MonthData[] {
+  //   const months: MonthData[] = [];
     
-    for (let i = 0; i < monthCount; i++) {
-      const monthDate = this.addMonths(startDate, -i);
-      months.push(this.generateMonthData(monthDate, affaires));
-    }
+  //   for (let i = 0; i < monthCount; i++) {
+  //     const monthDate = this.addMonths(startDate, -i);
+  //     months.push(this.generateMonthData(monthDate, affaires));
+  //   }
     
-    return months;
-  }
+  //   return months;
+  // }
 
   /**
    * Groupe les affaires par projet
@@ -90,13 +87,13 @@ export class CalendrierService {
   // MÉTHODES PRIVÉES - UTILITAIRES DE DATES
   // ============================================
 
-  private startOfMonth(d: Date): Date {
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  }
+  // private startOfMonth(d: Date): Date {
+  //   return new Date(d.getFullYear(), d.getMonth(), 1);
+  // }
 
-  private endOfMonth(d: Date): Date {
-    return new Date(d.getFullYear(), d.getMonth() + 1, 0);
-  }
+  // private endOfMonth(d: Date): Date {
+  //   return new Date(d.getFullYear(), d.getMonth() + 1, 0);
+  // }
 
   private addMonths(d: Date, delta: number): Date {
     const copy = new Date(d);
@@ -117,34 +114,47 @@ export class CalendrierService {
   /**
    * Construit les semaines pour un mois
    */
-  private buildWeeksForMonth(
-    start: Date, 
-    end: Date, 
+  private buildWeeks(
     affaires: AffaireClient[]
-  ): CaseJour[][] {
-    
+  ): WeekData[] {
+    // Calculer le premier jour à afficher
+    // Trier les affaires par délai client du plus petit au plus grand
+    const sortedAffaires = affaires.sort((a, b) => a.dateClient.getMilliseconds() - b.dateClient.getMilliseconds());
+    // récupérer le premier jour
+    const firstDayAffaire = sortedAffaires[0].dateClient;
+    const lastDayAffaire = sortedAffaires[sortedAffaires.length - 1].dateClient;
+    // Déterminer le premier jour de la semaine
     // Calculer le premier jour à afficher (début de la semaine contenant le 1er du mois)
-    const first = new Date(start);
+    const first = new Date(firstDayAffaire);
     const diff = (first.getDay() + 6) % 7; // Lundi = 0
     first.setDate(first.getDate() - diff);
-    
-    // Calculer le dernier jour à afficher
-    const last = new Date(end);
+    // Calucler le dernier jour à afficher
+
+    const last = new Date(lastDayAffaire);
     const diffEnd = (7 - last.getDay() + 7) % 7;
     last.setDate(last.getDate() + diffEnd);
 
+
+
+    // Boucle sur toutes les semaines
+    // Boucle sur tous les jours
+    // Filter sur les affaire du même jour
+    // Si l'affaire est dans le même jour
+    // Alors on l'ajoute à la journée
+
+
     // Construire les semaines
-    const weeks: CaseJour[][] = [];
+    const weeks: WeeksData = [];
     let cursor = new Date(first);
     cursor.setHours(0, 0, 0, 0);
 
     while (cursor <= last) {
-      const week: CaseJour[] = [];
-      
+      const week: WeekData = {weekLabel : "test",days:[]};
+
       for (let i = 0; i < 7; i++) {
         const affairesOfDay = affaires.filter(a => this.isSameDay(a.dateClient, cursor));
         
-        week.push({ 
+        week.days.push({ 
           date: cursor.toDateString(),
           deliveries: affairesOfDay
         });

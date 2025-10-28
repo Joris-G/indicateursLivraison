@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { FilterState } from './filter-state';
+import { FilterStateService } from './filter-state';
 
-describe('FilterState', () => {
-  let service: FilterState;
+describe('FilterStateService', () => {
+  let service: FilterStateService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(FilterState);
+    service = TestBed.inject(FilterStateService);
   });
 
   it('should be created', () => {

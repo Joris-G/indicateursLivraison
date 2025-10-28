@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { AffaireGroupingService } from './affaire-grouping';
 
-import { AffaireGrouping } from './affaire-grouping';
 
-describe('AffaireGrouping', () => {
-  let service: AffaireGrouping;
+describe('AffaireGroupingService', () => {
+  let service: AffaireGroupingService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AffaireGrouping);
+    service = TestBed.inject(AffaireGroupingService);
   });
 
   it('should be created', () => {
